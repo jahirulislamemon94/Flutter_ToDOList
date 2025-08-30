@@ -38,14 +38,52 @@ class _HomeState extends State<Home> {
       title: Row(
         mainAxisAlignment: MainAxisAlignment.end, // only show profile image
         children: [
-          Container(
-            height: 40,
-            width: 40,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Image.asset("assets/Emon_cap.jpg"),
+
+
+
+
+          GestureDetector(
+            onTap: () {
+              showDialog(
+                context: context,
+                builder: (context) => AlertDialog(
+                  backgroundColor: Colors.deepPurple.shade200,
+                  title: const Text("About the Software Engineer."),
+
+                  content: SingleChildScrollView(
+                    child: const Text(
+                      "is I am Md. Jahirul Islam Emon. I have completed BSc. In Computer Science and engineering from American International University of Bangladesh. I have been working on improving my technical skills for real-world challenges."
+                    
+                        "I have studied the job description, and my skills, qualities, and strengths are an excellent match for the position."
+                    
+                    "I want to contribute to this company using my technical skills and problem-solving ability."
+                    
+                       "I describe myself as motivated, adaptable, and a quick learner. I am eager to apply my skills to learn new things and grow both personally and professionally while contributing value to the company."
+                    ,
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: const Text("Close"),
+                    )
+                  ],
+                ),
+              );
+            },
+            child: Container(
+              height: 40,
+              width: 40,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Image.asset("assets/Emon_cap.jpg"),
+              ),
             ),
           ),
+
+
+
         ],
       ),
     );
