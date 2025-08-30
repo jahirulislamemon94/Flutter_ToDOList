@@ -1,22 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 
-class ToDo {
-  String? id;
-  String? toDoText;
-  bool? isDone;
+part 'todo.g.dart';
+
+@HiveType(typeId: 0)
+class ToDo extends HiveObject {
+  @HiveField(0)
+  String id;
+
+  @HiveField(1)
+  String toDoText;
+
+  @HiveField(2)
+  bool isDone;
 
   ToDo({
     required this.id,
     required this.toDoText,
     this.isDone = false,
   });
-
-  static List<ToDo> todoList() {
-    return [
-      ToDo(id: '01', toDoText: "Morning Exercise", isDone: true),
-      ToDo(id: '02', toDoText: "Buy Groceries", isDone: true),
-      ToDo(id: '03', toDoText: "Check Emails"),
-      ToDo(id: '04', toDoText: "Team Meeting"),
-    ];
-  }
 }
